@@ -1,6 +1,14 @@
 # Sonder & Sage
 
-A polished, responsive storefront concept for a considered home-goods brand. It is built with plain HTML, CSS, and JavaScript so it can be previewed without installing dependencies.
+A polished, responsive storefront concept for a considered home-goods brand. It is built with plain HTML, CSS, and JavaScript and requires no build step or Node.js runtime.
+
+## Deploy on Truehost cPanel
+
+1. In cPanel, open **File Manager** and choose the domain's document root (usually `public_html`).
+2. Upload the contents of this repository's root into that directory, keeping `assets/` as a subdirectory. `index.html`, `app.js`, `styles.css`, `.htaccess`, and `assets/` should sit directly in the document root.
+3. Visit the domain over HTTPS. The included `.htaccess` selects `index.html` as the directory page and disables directory listings.
+
+This is a static website: PHP, a database, Node.js, and a build process are not required. If deploying to an addon domain or subdomain, use its document root instead of `public_html`.
 
 ## Run locally
 
