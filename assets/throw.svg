@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 1000">
+  <defs><linearGradient id="bg" x2="0" y2="1"><stop stop-color="#d6d2c7"/><stop offset="1" stop-color="#b6afa0"/></linearGradient><linearGradient id="fabric" x2="1" y2="1"><stop stop-color="#e5dece"/><stop offset="1" stop-color="#b8ad99"/></linearGradient></defs>
+  <rect width="800" height="1000" fill="url(#bg)"/><path d="M0 730q376-48 800 7v263H0z" fill="#96836b"/>
+  <path d="M178 244h416v404q-45 21-74 102l-38-70-53 76-42-78-58 82-45-83-72 74-5-130-79 32z" fill="url(#fabric)"/>
+  <path d="M220 280v379m39-385v387m39-387v378m39-378v378m39-378v380m39-380v379m39-379v385m39-385v381m39-381v373m39-373v369" stroke="#f5eee2" stroke-width="4" opacity=".6"/>
+  <path d="M180 333q207 54 409-4m-409 71q209 54 409-4m-409 71q210 52 409-4m-409 71q210 54 409-4m-409 71q208 53 409-4" fill="none" stroke="#a99c87" stroke-width="3" opacity=".55"/>
+  <path d="M181 648q25 20 46 2l-4 115-33 42-28-43zm80 2q20 16 39 1l-9 123-33 50-30-45zm81 1q17 15 38 0l-12 121-30 52-31-45zm82 1q18 17 38 0l-14 120-29 54-30-46zm82 0q20 15 39 0l-16 118-29 49-30-43zm80-4q18 13 30-1l4 101-26 50-29-44z" fill="#c8bba5"/>
+  <ellipse cx="394" cy="774" rx="264" ry="28" fill="#53493b" opacity=".16"/>
+</svg>

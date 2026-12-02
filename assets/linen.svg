@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 1000">
+  <defs><linearGradient id="bg" x2="1" y2="1"><stop stop-color="#ddd6c9"/><stop offset="1" stop-color="#b7ad9a"/></linearGradient><linearGradient id="cloth" x2="1" y2="1"><stop stop-color="#ede5d7"/><stop offset=".55" stop-color="#d5c9b5"/><stop offset="1" stop-color="#c2b49d"/></linearGradient></defs>
+  <rect width="800" height="1000" fill="url(#bg)"/><path d="M0 710q260-65 800 2v288H0z" fill="#a8987e"/>
+  <path d="M122 229q193-21 336 22l199 41 25 434q-176 58-360 5L101 692z" fill="url(#cloth)"/>
+  <path d="m122 229 196 51 24 451-241-39z" fill="#eee7da" opacity=".64"/>
+  <path d="m319 280 339 12-28 438-285 1z" fill="#c7b9a2" opacity=".62"/>
+  <path d="M151 263q176-6 279 30m-285-3q176-4 288 31m-286-4q178-2 291 32m-291-5q180 0 293 33m-291-6q183 3 294 34m-294-7q183 6 296 35m-296-7q184 8 299 37" fill="none" stroke="#b6a890" stroke-width="3" opacity=".55"/>
+  <path d="M122 229q194-21 336 22l199 41" fill="none" stroke="#f6f0e5" stroke-width="8" opacity=".75"/>
+  <ellipse cx="419" cy="753" rx="299" ry="35" fill="#635a4b" opacity=".14"/>
+</svg>

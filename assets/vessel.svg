@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 1000">
+  <defs><linearGradient id="bg" x2="1" y2="1"><stop stop-color="#ded8cc"/><stop offset="1" stop-color="#c0b9a9"/></linearGradient><linearGradient id="stone" x2="1" y2="1"><stop stop-color="#d1c4ad"/><stop offset="1" stop-color="#a69479"/></linearGradient></defs>
+  <rect width="800" height="1000" fill="url(#bg)"/><circle cx="590" cy="252" r="172" fill="#eee6d5" opacity=".54"/>
+  <path d="M0 750q300-64 800 4v246H0z" fill="#a39279"/><ellipse cx="401" cy="786" rx="190" ry="28" fill="#554a3b" opacity=".18"/>
+  <path d="M345 404q-6-44 10-86h91q16 42 9 86l-4 44q101 92 105 205l-13 107q-5 46-54 46H318q-49 0-54-46l-13-107q4-113 105-205z" fill="url(#stone)"/>
+  <ellipse cx="400" cy="405" rx="53" ry="16" fill="#c6b89f"/><ellipse cx="400" cy="408" rx="40" ry="10" fill="#776d5d"/>
+  <path d="M288 585q110 25 224-3m-220 58q112 25 217-3m-210 62q107 23 201-1m-190 59q91 19 175 0" fill="none" stroke="#eee5d5" stroke-width="5" opacity=".42"/>
+  <circle cx="333" cy="522" r="5" fill="#93846f" opacity=".6"/><circle cx="470" cy="548" r="4" fill="#897963" opacity=".7"/><circle cx="368" cy="674" r="5" fill="#95846d" opacity=".65"/><circle cx="450" cy="708" r="4" fill="#897963" opacity=".7"/>
+</svg>

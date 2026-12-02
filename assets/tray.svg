@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 1000">
+  <defs><linearGradient id="bg" x2="1" y2="1"><stop stop-color="#ddd4c6"/><stop offset="1" stop-color="#b6a58e"/></linearGradient><linearGradient id="tray" x2="0" y2="1"><stop stop-color="#c99f66"/><stop offset="1" stop-color="#967044"/></linearGradient></defs>
+  <rect width="800" height="1000" fill="url(#bg)"/><path d="M0 700q370-67 800 8v292H0z" fill="#a18d72"/>
+  <ellipse cx="400" cy="580" rx="295" ry="143" fill="#84613d" opacity=".25"/>
+  <path d="M132 457q268-114 536 0l-40 251q-227 124-456 0z" fill="url(#tray)"/>
+  <ellipse cx="400" cy="457" rx="268" ry="102" fill="#d4ae78"/>
+  <ellipse cx="400" cy="461" rx="229" ry="76" fill="#b78a54"/>
+  <ellipse cx="400" cy="463" rx="204" ry="60" fill="#c99c62"/>
+  <path d="M194 460q205-68 412 0m-391 39q187-61 372 0m-345 50q160-45 317 0" fill="none" stroke="#e2bd88" stroke-width="5" opacity=".7"/>
+  <path d="M190 429q-18-20 1-36h39q20 17 2 37m336-1q-19-20 1-36h39q20 17 1 37" fill="none" stroke="#80603d" stroke-width="8"/>
+  <ellipse cx="399" cy="710" rx="240" ry="27" fill="#4d4438" opacity=".18"/>
+</svg>

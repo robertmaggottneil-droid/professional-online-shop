@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#f7f5f0" />
+    <meta name="description" content="Thoughtful everyday objects, made to be kept. Shop considered home goods and everyday essentials at Sonder & Sage." />
+    <title>Sonder & Sage — Objects for everyday living</title>
+    <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="styles.css" />
+    <script src="app.js" defer></script>
+  </head>
+  <body>
+    <div class="announcement">A little more joy, on us — free shipping on orders over $75</div>
+    <header class="site-header">
+      <a class="wordmark" href="#" aria-label="Sonder and Sage home">sonder<span>&</span>sage</a>
+      <button class="menu-toggle icon-button" aria-label="Open menu" aria-expanded="false">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" /></svg>
+      </button>
+      <nav class="main-nav" aria-label="Main navigation">
+        <a href="#shop">Shop all</a>
+        <a href="#shop" data-nav-category="Home">Home</a>
+        <a href="#shop" data-nav-category="Objects">Objects</a>
+        <a href="#story">Our story</a>
+      </nav>
+      <div class="header-actions">
+        <button class="icon-button search-toggle" aria-label="Search products">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8" /><path d="m16 16 4.5 4.5" /></svg>
+        </button>
+        <button class="icon-button cart-toggle" aria-label="Open shopping bag">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l1 12H4L5 8Z" /><path d="M9 9V6a3 3 0 0 1 6 0v3" /></svg>
+          <span class="cart-count" aria-live="polite">0</span>
+        </button>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero" aria-labelledby="hero-title">
+        <div class="hero-copy">
+          <p class="eyebrow">A slower kind of everyday</p>
+          <h1 id="hero-title">Make room for<br /><em>the little things.</em></h1>
+          <p class="hero-description">Considered objects for the rituals that make a house feel like yours. Thoughtfully sourced, made to stay.</p>
+          <a class="button button-dark" href="#shop">Find your everyday <span aria-hidden="true">↗</span></a>
+          <div class="hero-note"><span class="note-stars" aria-hidden="true">★★★★★</span><span>Loved in 12,000+ homes</span></div>
+        </div>
+        <div class="hero-image-wrap">
+          <img class="hero-image" src="assets/living-room.svg" alt="Sunlit, thoughtfully furnished living room with warm natural textures" />
+          <div class="hero-caption"><span>01 / The Sunday edit</span><span>Objects for slower mornings</span></div>
+          <span class="hero-stamp" aria-hidden="true">made for<br />real life</span>
+        </div>
+      </section>
+
+      <section class="trust-strip" aria-label="Our values">
+        <span>Good things, made thoughtfully</span><i></i><span>Small-batch makers</span><i></i><span>Free shipping over $75</span><i></i><span>Easy, 30-day returns</span>
+      </section>
+
+      <section class="shop-section section-wrap" id="shop">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">The good stuff</p>
+            <h2>Find your new <em>favorite.</em></h2>
+          </div>
+          <a class="text-link desktop-shop-link" href="#shop">Shop the collection <span aria-hidden="true">↗</span></a>
+        </div>
+        <div class="shop-toolbar">
+          <div class="filter-list" role="group" aria-label="Filter products by category">
+            <button class="filter-chip is-active" data-category="All">All things</button>
+            <button class="filter-chip" data-category="Home">Home</button>
+            <button class="filter-chip" data-category="Objects">Objects</button>
+            <button class="filter-chip" data-category="Textiles">Textiles</button>
+          </div>
+          <label class="sort-label" for="sort-products">Sort by <select id="sort-products"><option value="featured">Featured</option><option value="price-low">Price: low to high</option><option value="price-high">Price: high to low</option></select></label>
+        </div>
+        <form class="search-panel" role="search" hidden>
+          <label for="product-search">What are you looking for?</label>
+          <input id="product-search" type="search" placeholder="Try “ceramic” or “linen”" autocomplete="off" />
+          <button type="button" class="search-close" aria-label="Close search">×</button>
+        </form>
+        <div class="product-grid" id="product-grid" aria-live="polite"></div>
+        <p class="empty-state" hidden>No pieces found. Try a different search or category.</p>
+      </section>
+
+      <section class="story-section" id="story">
+        <div class="story-image">
+          <img src="assets/living-room.svg" alt="Natural materials and warm light in a welcoming home" loading="lazy" />
+        </div>
+        <div class="story-copy">
+          <p class="eyebrow">A little more meaning</p>
+          <h2>Less, but<br /><em>more lovely.</em></h2>
+          <p>We believe the things you live with should earn their place. So we seek out thoughtful makers, honest materials, and everyday pieces that feel just right.</p>
+          <a class="button button-outline" href="mailto:hello@sonderandsage.example">Get to know us <span aria-hidden="true">↗</span></a>
+          <div class="signature">Made with intention, for the life you live.</div>
+        </div>
+      </section>
+
+      <section class="newsletter-section">
+        <div><p class="eyebrow">A good note, now and then</p><h2>Stay a little <em>longer.</em></h2><p>New finds, kind words, and 10% off your first order.</p></div>
+        <form class="newsletter-form">
+          <label class="visually-hidden" for="newsletter-email">Your email address</label>
+          <input id="newsletter-email" type="email" placeholder="Your email address" required />
+          <button type="submit" aria-label="Subscribe to newsletter">Count me in <span aria-hidden="true">→</span></button>
+          <p class="newsletter-feedback" aria-live="polite"></p>
+        </form>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="footer-top"><a class="wordmark footer-wordmark" href="#">sonder<span>&</span>sage</a><p>Thoughtful everyday objects,<br />for wherever you call home.</p><div class="footer-links"><a href="#shop">Shop</a><a href="#story">Our story</a><a href="mailto:hello@sonderandsage.example">Contact</a><a href="#story">Shipping & returns</a></div></div>
+      <div class="footer-bottom"><span>© 2025 Sonder & Sage</span><span>Made for living, wherever you are.</span><span>Instagram&nbsp;&nbsp; Pinterest</span></div>
+    </footer>
+
+    <div class="drawer-backdrop" hidden></div>
+    <aside class="cart-drawer" aria-label="Shopping bag" aria-hidden="true">
+      <div class="drawer-header"><div><p class="eyebrow">Your good things</p><h2>Your bag <span class="drawer-count">(0)</span></h2></div><button class="icon-button drawer-close" aria-label="Close shopping bag"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18" /></svg></button></div>
+      <div class="cart-items"></div>
+      <div class="cart-empty"><span aria-hidden="true">✳</span><h3>Your bag's feeling light.</h3><p>Fill it with something lovely.</p><button class="button button-dark continue-shopping">Keep looking</button></div>
+      <div class="cart-summary" hidden><div class="subtotal-row"><span>Subtotal</span><strong class="cart-subtotal">$0.00</strong></div><p>Shipping and taxes calculated at checkout.</p><button class="button button-dark checkout-button">Continue to checkout <span aria-hidden="true">→</span></button><button class="continue-link continue-shopping">Keep looking</button></div>
+    </aside>
+    <div class="toast" role="status" aria-live="polite"></div>
+  </body>
+</html>
