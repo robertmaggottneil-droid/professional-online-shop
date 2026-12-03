@@ -121,7 +121,16 @@
       <div class="drawer-header"><div><p class="eyebrow">Ready when you are</p><h2>Your cart <span class="drawer-count">(0)</span></h2></div><button class="icon-button drawer-close" aria-label="Close shopping cart"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18" /></svg></button></div>
       <div class="cart-items"></div>
       <div class="cart-empty"><span aria-hidden="true">✳</span><h3>Your cart is empty.</h3><p>Find something great for your setup.</p><button class="button button-dark continue-shopping">Keep shopping</button></div>
-      <div class="cart-summary" hidden><div class="subtotal-row"><span>Subtotal</span><strong class="cart-subtotal">$0.00</strong></div><p>Shipping and taxes calculated at checkout.</p><button class="button button-dark checkout-button">Continue to checkout <span aria-hidden="true">→</span></button><button class="continue-link continue-shopping">Continue shopping</button></div>
+      <div class="cart-summary" hidden>
+        <fieldset class="delivery-options">
+          <legend>Courier delivery</legend>
+          <label><input type="radio" name="deliveryMethod" value="pudo" checked /> Deliver to a PUDO locker</label>
+          <select id="locker-select" required>
+            <option value="">Choose a locker</option>
+          </select>
+          <label><input type="radio" name="deliveryMethod" value="home" /> Courier to my address</label>
+        </fieldset>
+        <div class="subtotal-row"><span>Subtotal</span><strong class="cart-subtotal">$0.00</strong></div><p>Shipping and taxes calculated at checkout.</p><button class="button button-dark checkout-button">Continue to checkout <span aria-hidden="true">→</span></button><button class="continue-link continue-shopping">Continue shopping</button></div>
     </aside>
     <div class="toast" role="status" aria-live="polite"></div>
   </body>

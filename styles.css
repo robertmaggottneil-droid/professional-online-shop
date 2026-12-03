@@ -298,6 +298,11 @@ h2 { font-size: clamp(32px, 3.5vw, 44px); }
 .cart-empty h3 { font-family: var(--sans); font-weight: 700; }
 .cart-summary { border-color: var(--line); }
 .toast { background: #0c1930; }
+.delivery-options { margin: 0 0 16px; padding: 12px; display: grid; gap: 10px; border: 1px solid var(--line); font-size: 12px; }
+.delivery-options legend { padding: 0 6px; font-weight: 700; }
+.delivery-options label { display: flex; align-items: center; gap: 8px; cursor: pointer; }
+.delivery-options select { width: 100%; padding: 10px; border: 1px solid var(--line); background: #fff; font-size: 12px; }
+.delivery-options select[hidden] { display: none; }
 
 @media (max-width: 900px) {
   .site-header { padding-inline: 5%; }

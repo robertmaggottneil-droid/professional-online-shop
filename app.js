@@ -9,6 +9,15 @@ const products = [
   { id: "keyboard", name: "KeyType Wireless Keyboard", subtitle: "Low-profile keys · Multi-device pairing", price: 89, category: "Accessories", badge: "Great value", image: "assets/keyboard.svg" }
 ];
 
+// Sample data; replace with the courier's locker list (terminal_id, name, address).
+const lockers = [
+  { terminal_id: "PUDO-001", name: "Central Station Locker", address: "12 Main Street" },
+  { terminal_id: "PUDO-002", name: "Riverside Mall Locker", address: "88 River Road" },
+  { terminal_id: "PUDO-003", name: "Northgate Locker", address: "5 Northgate Avenue" }
+];
+let deliveryMethod = "pudo";
+let selectedLockerId = "";
+
 const grid = document.querySelector("#product-grid");
 const searchInput = document.querySelector("#product-search");
 const searchPanel = document.querySelector(".search-panel");
@@ -136,7 +145,20 @@ document.querySelector(".cart-toggle").addEventListener("click", openCart);
 document.querySelector(".drawer-close").addEventListener("click", closeCart);
 document.querySelector(".drawer-backdrop").addEventListener("click", closeCart);
 document.querySelectorAll(".continue-shopping").forEach((button) => button.addEventListener("click", closeCart));
+const lockerSelect = document.querySelector("#locker-select");
+lockerSelect.insertAdjacentHTML("beforeend", lockers.map((locker) => `<option value="${locker.terminal_id}">${locker.name} — ${locker.address}</option>`).join(""));
+lockerSelect.addEventListener("change", (event) => { selectedLockerId = event.target.value; });
+document.querySelectorAll('input[name="deliveryMethod"]').forEach((radio) => radio.addEventListener("change", () => {
+  deliveryMethod = radio.value;
+  lockerSelect.hidden = deliveryMethod !== "pudo";
+}));
+
 document.querySelector(".checkout-button").addEventListener("click", () => {
+  if (deliveryMethod === "pudo" && !selectedLockerId) {
+    lockerSelect.focus();
+    showToast("Please choose a PUDO locker.");
+    return;
+  }
   showToast("Checkout is not connected yet. Your bag is saved for this visit.");
 });
 document.addEventListener("keydown", (event) => {
