@@ -1,12 +1,12 @@
 const products = [
-  { id: "mug", name: "The Everyday Mug", subtitle: "Hand-thrown stoneware · Chalk", price: 32, category: "Home", badge: "Bestseller", image: "assets/mug.svg" },
-  { id: "linen", name: "Linen Table Runner", subtitle: "European flax · Natural", price: 58, category: "Textiles", badge: "Small batch", image: "assets/linen.svg" },
-  { id: "vase", name: "Sunday Bud Vase", subtitle: "Hand-glazed ceramic · Moss", price: 44, category: "Objects", badge: "", image: "assets/vase.svg" },
-  { id: "candle", name: "Slow Morning Candle", subtitle: "Soy wax · Fig & cedar", price: 36, category: "Home", badge: "A favorite", image: "assets/candle.svg" },
-  { id: "bowl", name: "Little Things Catchall", subtitle: "Solid oak · Natural finish", price: 48, category: "Objects", badge: "", image: "assets/bowl.svg" },
-  { id: "throw", name: "The Sunday Throw", subtitle: "Recycled cotton · Oat", price: 86, category: "Textiles", badge: "Small batch", image: "assets/throw.svg" },
-  { id: "tray", name: "Gather Round Tray", subtitle: "Hand-finished ash · Honey", price: 64, category: "Home", badge: "", image: "assets/tray.svg" },
-  { id: "vessel", name: "Quiet Hours Vessel", subtitle: "Textured stoneware · Sand", price: 52, category: "Objects", badge: "New", image: "assets/vessel.svg" }
+  { id: "laptop", name: "AeroBook 14 Laptop", subtitle: "14″ display · 16GB memory · 512GB SSD", price: 999, category: "Computers", badge: "Bestseller", image: "assets/laptop.svg" },
+  { id: "headphones", name: "Pulse Wireless Headphones", subtitle: "Active noise cancelling · 40-hour battery", price: 249, category: "Audio", badge: "Top rated", image: "assets/headphones.svg" },
+  { id: "phone", name: "Nova X Smartphone", subtitle: "6.7″ OLED · 256GB · Pro camera", price: 899, category: "Phones", badge: "New", image: "assets/smartphone.svg" },
+  { id: "watch", name: "Active S Smartwatch", subtitle: "Health tracking · GPS · Water resistant", price: 329, category: "Phones", badge: "", image: "assets/smartwatch.svg" },
+  { id: "speaker", name: "Studio Mini Speaker", subtitle: "Portable Bluetooth · Deep, clear sound", price: 129, category: "Audio", badge: "", image: "assets/speaker.svg" },
+  { id: "tablet", name: "Canvas Pro Tablet", subtitle: "11″ display · 128GB · All-day battery", price: 599, category: "Computers", badge: "Staff pick", image: "assets/tablet.svg" },
+  { id: "camera", name: "Snap Compact Camera", subtitle: "24MP sensor · 4K video · Wi-Fi", price: 749, category: "Accessories", badge: "", image: "assets/camera.svg" },
+  { id: "keyboard", name: "KeyType Wireless Keyboard", subtitle: "Low-profile keys · Multi-device pairing", price: 89, category: "Accessories", badge: "Great value", image: "assets/keyboard.svg" }
 ];
 
 const grid = document.querySelector("#product-grid");
@@ -39,7 +39,7 @@ function renderProducts() {
       <div class="product-image-wrap">
         <img class="product-image" src="${product.image}" alt="${product.name}" loading="lazy" />
         ${product.badge ? `<span class="product-badge">${product.badge}</span>` : ""}
-        <button class="quick-add" data-add="${product.id}" aria-label="Add ${product.name} to bag">Add to bag&nbsp;&nbsp; +</button>
+        <button class="quick-add" data-add="${product.id}" aria-label="Add ${product.name} to cart">Add to cart&nbsp;&nbsp; +</button>
       </div>
       <div class="product-info">
         <div class="product-meta"><h3 class="product-name">${product.name}</h3><span class="product-price">${money(product.price)}</span></div>
@@ -105,7 +105,7 @@ function addToCart(id) {
   const current = cart.get(id);
   cart.set(id, { product, quantity: (current?.quantity ?? 0) + 1 });
   renderCart();
-  showToast(`${product.name} added to your bag`);
+  showToast(`${product.name} added to your cart`);
 }
 
 document.querySelector(".filter-list").addEventListener("click", (event) => {
@@ -178,7 +178,7 @@ document.querySelector(".menu-toggle").addEventListener("click", (event) => {
 document.querySelector(".newsletter-form").addEventListener("submit", (event) => {
   event.preventDefault();
   const feedback = document.querySelector(".newsletter-feedback");
-  feedback.textContent = "Thanks for joining us. Watch your inbox for a little something.";
+  feedback.textContent = "Thanks for signing up. Watch your inbox for your welcome offer.";
   event.currentTarget.reset();
 });
 
