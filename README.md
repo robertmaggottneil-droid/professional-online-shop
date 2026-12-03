@@ -1,26 +1,28 @@
 # NovaTech
 
-A responsive electronics storefront concept for laptops, phones, audio and accessories. It is built with plain HTML, CSS, and JavaScript and requires no build step or Node.js runtime.
+A responsive electronics storefront concept built with plain HTML, CSS, and JavaScript.
+
+## GitHub Pages preview
+
+GitHub Pages serves static files and cannot run `api/pudo.php`. The PUDO locker search and live prices are unavailable on that deployment. The PHP file is public source code there; never put credentials or pickup address details in it.
 
 ## Deploy on Truehost cPanel
 
 1. In cPanel, open **File Manager** and choose the domain's document root (usually `public_html`).
-2. Upload the contents of this repository's root into that directory, keeping `assets/` as a subdirectory. `index.html`, `app.js`, `styles.css`, `.htaccess`, and `assets/` should sit directly in the document root.
-3. Visit the domain over HTTPS. The included `.htaccess` selects `index.html` as the directory page and disables directory listings.
+2. Upload the repository contents to that directory, keeping `assets/` and `api/` as subdirectories.
+3. Enable PHP with cURL on the hosting account and visit the site over HTTPS.
 
-This is a static website: PHP, a database, Node.js, and a build process are not required. If deploying to an addon domain or subdomain, use its document root instead of `public_html`.
+## Connect live PUDO prices
 
-## Run locally
+1. Create an API access key in your Courier Guy/PUDO account portal.
+2. Set these **server-side environment variables** in your hosting control panel. Never commit real values to GitHub:
+   - `PUDO_API_KEY`: your API access token.
+   - `PUDO_COLLECTION_ADDRESS_JSON`: the shop's pickup address as one JSON object. Include `type`, `street_address`, `local_area`, `city`, `code`, `zone`, `country`, `lat`, and `lng`. Use the shop's real pickup address and coordinates.
+3. Serve the site through the PHP host over HTTPS. Opening `index.html` directly from your computer will not run the PUDO connector.
+4. At checkout, search a town or suburb, select a locker, then choose a parcel size and the live price returned by PUDO.
 
-Open `index.html` in a browser, or serve this directory with any static file server.
+The locker search loads PUDO's locker list. Rates need the server API key and the shop pickup address. The connector keeps the API key out of browser code. Confirm the API endpoints, locker and rate response formats, and parcel sizing with PUDO before relying on live quotes. Product prices are sample USD amounts; PUDO rates are shown separately in ZAR and are not combined into a total.
 
-## Storefront features
+## Storefront demo limits
 
-- Responsive electronics catalog with category filters, search, and price sorting
-- Shopping cart drawer with quantity controls and subtotal
-- Newsletter signup interaction and accessible status feedback
-- Mobile navigation, reduced-motion support, and semantic page structure
-
-## Before taking real orders
-
-This is a front-end demo. Product data is sample content, and cart state only lasts for the current page visit. Checkout, payment processing, inventory, customer accounts, and newsletter delivery are not connected. Add a trusted commerce backend and configure real product, policy, and contact details before launch.
+Product data and product prices are sample content, and cart state lasts only for the current page visit. The checkout stores the selected PUDO locker and rate as a local draft, but does not create an order or take payment. Inventory, customer accounts, payment processing, and newsletter delivery are not connected. Connect a commerce and payment backend before taking real orders.

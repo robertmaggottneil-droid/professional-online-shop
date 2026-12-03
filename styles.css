@@ -132,7 +132,7 @@ h2 { margin-bottom: 0; font-size: clamp(34px, 4vw, 48px); line-height: 1.13; }
 .cart-empty h3 { margin: 13px 0 7px; font-family: var(--serif); font-size: 23px; font-weight: 500; }
 .cart-empty p, .cart-summary > p { color: var(--muted); font-size: 10px; }
 .cart-empty .button { margin-top: 10px; }
-.cart-summary { padding-top: 18px; border-top: 1px solid var(--line); }
+.cart-summary { padding-top: 18px; border-top: 1px solid var(--line); overflow-y: auto; min-height: 0; }
 .subtotal-row { display: flex; justify-content: space-between; font-size: 12px; }
 .subtotal-row strong { font-weight: 500; }
 .cart-summary > p { margin: 9px 0 16px; }
@@ -301,8 +301,24 @@ h2 { font-size: clamp(32px, 3.5vw, 44px); }
 .delivery-options { margin: 0 0 16px; padding: 12px; display: grid; gap: 10px; border: 1px solid var(--line); font-size: 12px; }
 .delivery-options legend { padding: 0 6px; font-weight: 700; }
 .delivery-options label { display: flex; align-items: center; gap: 8px; cursor: pointer; }
-.delivery-options select { width: 100%; padding: 10px; border: 1px solid var(--line); background: #fff; font-size: 12px; }
-.delivery-options select[hidden] { display: none; }
+.pudo-picker[hidden] { display: none; }
+.pudo-picker { display: grid; gap: 8px; }
+.pudo-picker > label { display: block; font-size: 11px; font-weight: 600; }
+.pudo-picker input[type="search"] { width: 100%; padding: 11px; border: 1px solid var(--line); border-radius: 3px; background: #fff; font: inherit; }
+.pudo-help, .locker-selection { margin: 0; color: var(--muted); font-size: 10px; line-height: 1.5; }
+.locker-results, .pudo-rates { display: grid; gap: 7px; color: var(--muted); font-size: 10px; }
+.locker-results, .pudo-rates { max-height: 180px; overflow-y: auto; }
+.locker-result, .pudo-rate { width: 100%; padding: 10px; display: grid; gap: 4px; border: 1px solid var(--line); border-radius: 3px; background: #fff; color: var(--ink); text-align: left; cursor: pointer; }
+.locker-result:hover, .pudo-rate:hover, .pudo-rate.is-selected { border-color: #1264d8; background: #f3f8ff; }
+.locker-result strong, .pudo-rate strong { font-size: 11px; }
+.locker-result span, .pudo-rate span { color: var(--muted); font-size: 10px; line-height: 1.4; }
+.locker-result small { color: var(--muted); font-size: 9px; }
+.rates-heading { margin-top: 4px; color: var(--ink); font-size: 11px; }
+.pudo-rate { grid-template-columns: 1fr auto; align-items: center; }
+.pudo-rate span { grid-column: 1; }
+.pudo-rate b { grid-column: 2; grid-row: 1 / span 2; color: #1264d8; font-size: 12px; }
+.shipping-row { margin-top: 10px; }
+.shipping-row[hidden] { display: none; }
 
 @media (max-width: 900px) {
   .site-header { padding-inline: 5%; }

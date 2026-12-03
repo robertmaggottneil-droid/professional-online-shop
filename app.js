@@ -9,14 +9,12 @@ const products = [
   { id: "keyboard", name: "KeyType Wireless Keyboard", subtitle: "Low-profile keys · Multi-device pairing", price: 89, category: "Accessories", badge: "Great value", image: "assets/keyboard.svg" }
 ];
 
-// Sample data; replace with the courier's locker list (terminal_id, name, address).
-const lockers = [
-  { terminal_id: "PUDO-001", name: "Central Station Locker", address: "12 Main Street" },
-  { terminal_id: "PUDO-002", name: "Riverside Mall Locker", address: "88 River Road" },
-  { terminal_id: "PUDO-003", name: "Northgate Locker", address: "5 Northgate Avenue" }
-];
 let deliveryMethod = "pudo";
-let selectedLockerId = "";
+let pudoLockers = [];
+let selectedLocker = null;
+let selectedPudoRate = null;
+let lockerLoadState = "loading";
+let rateRequest = 0;
 
 const grid = document.querySelector("#product-grid");
 const searchInput = document.querySelector("#product-search");
@@ -60,6 +58,132 @@ function renderProducts() {
 
 function cartQuantity() {
   return [...cart.values()].reduce((sum, item) => sum + item.quantity, 0);
+}
+
+const lockerSearch = document.querySelector("#locker-search");
+const lockerResults = document.querySelector("#locker-results");
+const lockerSelection = document.querySelector("#locker-selection");
+const pudoRates = document.querySelector("#pudo-rates");
+const randMoney = (amount) => new Intl.NumberFormat("en-ZA", { style: "currency", currency: "ZAR" }).format(amount);
+
+function lockerText(locker) {
+  return `${locker.name || ""} ${locker.address || ""} ${locker.place?.town || ""} ${locker.place?.postalCode || ""}`.toLowerCase();
+}
+
+function showLockerResults() {
+  if (lockerLoadState !== "ready") return;
+  const term = lockerSearch.value.trim().toLowerCase();
+  lockerResults.replaceChildren();
+  if (term.length < 2) {
+    lockerResults.textContent = "Enter at least 2 letters to search lockers.";
+    return;
+  }
+  const matches = pudoLockers.filter((locker) => lockerText(locker).includes(term)).slice(0, 12);
+  if (!matches.length) {
+    lockerResults.textContent = "No lockers found for that town or suburb.";
+    return;
+  }
+  matches.forEach((locker) => {
+    const button = document.createElement("button");
+    button.type = "button";
+    button.className = "locker-result";
+    const title = document.createElement("strong");
+    title.textContent = locker.name || "PUDO locker";
+    const address = document.createElement("span");
+    address.textContent = `${locker.address || ""}${locker.place?.town ? ` · ${locker.place.town}` : ""}`;
+    const hours = document.createElement("small");
+    const todayHours = Array.isArray(locker.openinghours) ? locker.openinghours[0] : null;
+    hours.textContent = todayHours ? `Hours vary · example ${todayHours.open_time}–${todayHours.close_time}` : `Locker code ${locker.code}`;
+    button.append(title, address, hours);
+    button.addEventListener("click", () => chooseLocker(locker));
+    lockerResults.append(button);
+  });
+}
+
+async function loadPudoLockers() {
+  if (location.hostname.endsWith(".github.io")) {
+    lockerLoadState = "unavailable";
+    lockerResults.textContent = "PUDO locker search is unavailable on this demo. It requires a PHP host and courier configuration.";
+    return;
+  }
+  lockerResults.textContent = "Loading PUDO lockers…";
+  try {
+    const response = await fetch("api/pudo.php?resource=lockers");
+    if (!response.headers.get("content-type")?.includes("application/json")) {
+      throw new Error("PUDO locker search requires a configured PHP server.");
+    }
+    const data = await response.json();
+    if (!response.ok) throw new Error(data.error || "Could not load PUDO lockers.");
+    pudoLockers = Array.isArray(data) ? data : (data.lockers || data.data);
+    if (!Array.isArray(pudoLockers)) throw new Error("PUDO returned an unexpected locker list.");
+    pudoLockers = pudoLockers.filter((locker) => locker && typeof locker === "object" && locker.code);
+    lockerLoadState = "ready";
+    lockerResults.textContent = "Enter a town or suburb to find a locker.";
+    if (lockerSearch.value.trim().length >= 2) showLockerResults();
+  } catch (error) {
+    lockerLoadState = "unavailable";
+    lockerResults.textContent = error.message || "PUDO lockers could not be loaded. Please try again later.";
+  }
+}
+
+async function chooseLocker(locker) {
+  const request = ++rateRequest;
+  selectedLocker = locker;
+  selectedPudoRate = null;
+  document.querySelector(".shipping-row").hidden = true;
+  lockerSelection.textContent = `Selected: ${locker.name} — ${locker.address}`;
+  pudoRates.textContent = "Loading current parcel size prices…";
+  try {
+    const response = await fetch("api/pudo.php?resource=rates", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ terminalId: locker.code })
+    });
+    const data = await response.json();
+    if (request !== rateRequest) return;
+    if (!response.ok) throw new Error(data.error || "Could not get PUDO prices.");
+    const rates = Array.isArray(data) ? data : data.rates;
+    if (!Array.isArray(rates)) throw new Error("PUDO returned an unexpected rate list.");
+    renderPudoRates(rates);
+  } catch (error) {
+    if (request !== rateRequest) return;
+    pudoRates.textContent = error.message || "PUDO prices are unavailable right now.";
+  }
+}
+
+function renderPudoRates(rates) {
+  pudoRates.replaceChildren();
+  const lockerRates = rates.filter((rate) => rate && String(rate.service_level?.code || "").startsWith("D2L") && rate.rate !== null && rate.rate !== "" && Number.isFinite(Number(rate.rate)) && Number(rate.rate) >= 0);
+  if (!lockerRates.length) {
+    pudoRates.textContent = "No parcel sizes are available for this locker right now.";
+    return;
+  }
+  const heading = document.createElement("strong");
+  heading.className = "rates-heading";
+  heading.textContent = "Choose parcel size";
+  pudoRates.append(heading);
+  lockerRates.forEach((rate) => {
+    const level = rate.service_level || {};
+    const amount = Number(rate.rate);
+    const button = document.createElement("button");
+    button.type = "button";
+    button.className = "pudo-rate";
+    const size = document.createElement("strong");
+    size.textContent = level.box_type_name || level.name || level.code;
+    const details = document.createElement("span");
+    const dimensions = level.dimensions;
+    details.textContent = dimensions ? `${dimensions.length} × ${dimensions.width} × ${dimensions.height} cm · up to ${dimensions.weight} kg` : (level.description || level.code);
+    const price = document.createElement("b");
+    price.textContent = randMoney(amount);
+    button.append(size, details, price);
+    button.addEventListener("click", () => {
+      selectedPudoRate = rate;
+      pudoRates.querySelectorAll(".pudo-rate").forEach((item) => item.classList.toggle("is-selected", item === button));
+      document.querySelector("#shipping-price").textContent = randMoney(amount);
+      document.querySelector(".shipping-row").hidden = deliveryMethod !== "pudo";
+    });
+    pudoRates.append(button);
+  });
 }
 
 function renderCart() {
@@ -145,18 +269,39 @@ document.querySelector(".cart-toggle").addEventListener("click", openCart);
 document.querySelector(".drawer-close").addEventListener("click", closeCart);
 document.querySelector(".drawer-backdrop").addEventListener("click", closeCart);
 document.querySelectorAll(".continue-shopping").forEach((button) => button.addEventListener("click", closeCart));
-const lockerSelect = document.querySelector("#locker-select");
-lockerSelect.insertAdjacentHTML("beforeend", lockers.map((locker) => `<option value="${locker.terminal_id}">${locker.name} — ${locker.address}</option>`).join(""));
-lockerSelect.addEventListener("change", (event) => { selectedLockerId = event.target.value; });
+lockerSearch.addEventListener("input", showLockerResults);
+loadPudoLockers();
 document.querySelectorAll('input[name="deliveryMethod"]').forEach((radio) => radio.addEventListener("change", () => {
   deliveryMethod = radio.value;
-  lockerSelect.hidden = deliveryMethod !== "pudo";
+  document.querySelector("#pudo-picker").hidden = deliveryMethod !== "pudo";
+  document.querySelector(".shipping-row").hidden = deliveryMethod !== "pudo" || !selectedPudoRate;
 }));
 
 document.querySelector(".checkout-button").addEventListener("click", () => {
-  if (deliveryMethod === "pudo" && !selectedLockerId) {
-    lockerSelect.focus();
-    showToast("Please choose a PUDO locker.");
+  if (deliveryMethod === "pudo" && !selectedLocker) {
+    lockerSearch.focus();
+    showToast(lockerLoadState === "ready" ? "Search for and choose a PUDO locker." : "PUDO locker search is unavailable.");
+    return;
+  }
+  if (deliveryMethod === "pudo" && !selectedPudoRate) {
+    showToast("Choose a parcel size and delivery price first.");
+    return;
+  }
+  try {
+    if (deliveryMethod === "pudo") {
+      localStorage.setItem("novatech-pudo-checkout", JSON.stringify({
+        lockerCode: selectedLocker.code,
+        lockerName: selectedLocker.name,
+        lockerAddress: selectedLocker.address,
+        serviceLevelCode: selectedPudoRate.service_level.code,
+        serviceLevelName: selectedPudoRate.service_level.name,
+        shippingPriceZar: Number(selectedPudoRate.rate)
+      }));
+    } else {
+      localStorage.removeItem("novatech-pudo-checkout");
+    }
+  } catch (error) {
+    showToast("Could not save your delivery selection on this device.");
     return;
   }
   showToast("Checkout is not connected yet. Your bag is saved for this visit.");

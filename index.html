@@ -125,12 +125,17 @@
         <fieldset class="delivery-options">
           <legend>Courier delivery</legend>
           <label><input type="radio" name="deliveryMethod" value="pudo" checked /> Deliver to a PUDO locker</label>
-          <select id="locker-select" required>
-            <option value="">Choose a locker</option>
-          </select>
+          <div class="pudo-picker" id="pudo-picker">
+            <label for="locker-search">Search town or suburb</label>
+            <input id="locker-search" type="search" placeholder="e.g. Mitchells Plain" autocomplete="address-level2" />
+            <p class="pudo-help">Choose a PUDO locker near you.</p>
+            <div id="locker-results" class="locker-results" aria-live="polite"></div>
+            <p id="locker-selection" class="locker-selection" aria-live="polite">No locker selected.</p>
+            <div id="pudo-rates" class="pudo-rates" aria-live="polite"></div>
+          </div>
           <label><input type="radio" name="deliveryMethod" value="home" /> Courier to my address</label>
         </fieldset>
-        <div class="subtotal-row"><span>Subtotal</span><strong class="cart-subtotal">$0.00</strong></div><p>Shipping and taxes calculated at checkout.</p><button class="button button-dark checkout-button">Continue to checkout <span aria-hidden="true">→</span></button><button class="continue-link continue-shopping">Continue shopping</button></div>
+        <div class="subtotal-row"><span>Subtotal</span><strong class="cart-subtotal">$0.00</strong></div><div class="subtotal-row shipping-row" hidden><span>PUDO delivery (ZAR)</span><strong id="shipping-price"></strong></div><p>Product prices are sample USD prices; PUDO rates, when available, are in ZAR.</p><button class="button button-dark checkout-button">Continue to checkout <span aria-hidden="true">→</span></button><button class="continue-link continue-shopping">Continue shopping</button></div>
     </aside>
     <div class="toast" role="status" aria-live="polite"></div>
   </body>
