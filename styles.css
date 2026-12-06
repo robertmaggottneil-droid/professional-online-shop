@@ -243,6 +243,7 @@ h1 em, h2 em { color: #087c4b; font-style: normal; font-weight: 700; }
 .button-outline { border-color: #087c4b; color: #087c4b; }
 .button-outline:hover { background: #087c4b; }
 .hero-image-wrap { height: 430px; overflow: hidden; }
+.hero-image-wrap .hero-caption { display: none !important; }
 .hero-showcase { position: absolute; inset: 0; }
 .hero-showcase .hero-image { position: absolute; top: 45%; left: 50%; width: 52%; height: 67%; object-fit: contain; opacity: 0; transform: translate(-50%, -50%) scale(.8); transition: transform .8s ease, opacity .8s ease; }
 .hero-showcase .hero-image.is-previous { z-index: 1; opacity: .7; transform: translate(-94%, -50%) rotate(-9deg) scale(.8); }
