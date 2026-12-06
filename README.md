@@ -1,6 +1,6 @@
-# NovaTech
+# ShopMyGrabs
 
-A responsive electronics storefront concept built with plain HTML, CSS, and JavaScript.
+A responsive ShopMyGrabs storefront built with plain HTML, CSS, and JavaScript.
 
 ## GitHub Pages preview
 
