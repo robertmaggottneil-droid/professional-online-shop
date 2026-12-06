@@ -1,6 +1,6 @@
 const products = [
   { id: "f06", name: "F06 Smart Glasses Open Ear Bluetooth Sunglasses for Men Women", subtitle: "Bluetooth 5.3 · Touch control · UV filtered lenses", price: 249, currency: "ZAR", category: "Accessories", badge: "", image: "assets/f06-glasses.jpg" },
-  { id: "headphones", name: "Pulse Wireless Headphones", subtitle: "Active noise cancelling · 40-hour battery", price: 249, category: "Audio", badge: "Top rated", image: "assets/headphones.svg" },
+  { id: "a9", name: "Airpods A9 Pro Anc Touch Screen Display Earbuds - White", subtitle: "Active noise cancellation · Touch screen · 360° surround sound", price: 279, currency: "ZAR", category: "Audio", badge: "New", image: "assets/a9-earbuds.webp" },
   { id: "phone", name: "Nova X Smartphone", subtitle: "6.7″ OLED · 256GB · Pro camera", price: 899, category: "Phones", badge: "New", image: "assets/smartphone.svg" },
   { id: "watch", name: "Active S Smartwatch", subtitle: "Health tracking · GPS · Water resistant", price: 329, category: "Phones", badge: "", image: "assets/smartwatch.svg" },
   { id: "speaker", name: "Studio Mini Speaker", subtitle: "Portable Bluetooth · Deep, clear sound", price: 129, category: "Audio", badge: "", image: "assets/speaker.svg" },
@@ -48,12 +48,12 @@ function renderProducts() {
   grid.innerHTML = result.map((product) => `
     <article class="product-card">
       <div class="product-image-wrap">
-        ${product.id === "f06" ? `<a href="#product-f06" aria-label="View ${product.name}"><img class="product-image f06-image" src="${product.image}" alt="${product.name}" loading="lazy" /></a>` : `<img class="product-image" src="${product.image}" alt="${product.name}" loading="lazy" />`}
+        ${["f06", "a9"].includes(product.id) ? `<a href="#product-${product.id}" aria-label="View ${product.name}"><img class="product-image contain-image" src="${product.image}" alt="${product.name}" loading="lazy" /></a>` : `<img class="product-image" src="${product.image}" alt="${product.name}" loading="lazy" />`}
         ${product.badge ? `<span class="product-badge">${product.badge}</span>` : ""}
-        ${product.id === "f06" ? `<a class="quick-add" href="#product-f06" aria-label="View ${product.name} details">View details&nbsp;&nbsp; →</a>` : `<button class="quick-add" data-add="${product.id}" aria-label="Add ${product.name} to cart">Add to cart&nbsp;&nbsp; +</button>`}
+        ${["f06", "a9"].includes(product.id) ? `<a class="quick-add" href="#product-${product.id}" aria-label="View ${product.name} details">View details&nbsp;&nbsp; →</a>` : `<button class="quick-add" data-add="${product.id}" aria-label="Add ${product.name} to cart">Add to cart&nbsp;&nbsp; +</button>`}
       </div>
       <div class="product-info">
-        <div class="product-meta"><h3 class="product-name">${product.id === "f06" ? `<a href="#product-f06">${product.name}</a>` : product.name}</h3><span class="product-price">${money(product.price, product.currency)}</span></div>
+        <div class="product-meta"><h3 class="product-name">${["f06", "a9"].includes(product.id) ? `<a href="#product-${product.id}">${product.name}</a>` : product.name}</h3><span class="product-price">${money(product.price, product.currency)}</span></div>
         <p class="product-subtitle">${product.subtitle}</p>
       </div>
     </article>`).join("");
@@ -324,7 +324,7 @@ document.addEventListener("keydown", (event) => {
 });
 
 document.querySelector(".search-toggle").addEventListener("click", () => {
-  if (location.hash === "#product-f06") {
+  if (productDetailPages.some((page) => page.id === location.hash.slice(1))) {
     location.hash = "#shop";
     renderPage();
   }
@@ -362,11 +362,12 @@ document.querySelector(".newsletter-form").addEventListener("submit", (event) =>
   event.currentTarget.reset();
 });
 
-const productDetail = document.querySelector("#product-f06");
-const storefrontSections = [...document.querySelectorAll("main > section:not(#product-f06)")];
+const productDetailPages = [...document.querySelectorAll(".product-detail")];
+const storefrontSections = [...document.querySelectorAll("main > section:not(.product-detail)")];
 function renderPage() {
-  const showingProduct = location.hash === "#product-f06";
-  productDetail.hidden = !showingProduct;
+  const activeProductPage = location.hash.slice(1);
+  const showingProduct = productDetailPages.some((page) => page.id === activeProductPage);
+  productDetailPages.forEach((page) => { page.hidden = page.id !== activeProductPage; });
   storefrontSections.forEach((section) => { section.hidden = showingProduct; });
   if (showingProduct) window.scrollTo(0, 0);
 }
@@ -375,12 +376,24 @@ document.querySelector("#f06-add").addEventListener("click", () => {
   addToCart("f06");
   openCart();
 });
+document.querySelector("#a9-add").addEventListener("click", () => {
+  addToCart("a9");
+  openCart();
+});
 document.querySelectorAll(".f06-thumbnail").forEach((button) => {
   button.addEventListener("click", () => {
     const image = document.querySelector("#f06-main-image");
     image.src = button.dataset.image;
     image.alt = button.dataset.alt;
     document.querySelectorAll(".f06-thumbnail").forEach((item) => item.setAttribute("aria-pressed", String(item === button)));
+  });
+});
+document.querySelectorAll(".a9-thumbnail").forEach((button) => {
+  button.addEventListener("click", () => {
+    const image = document.querySelector("#a9-main-image");
+    image.src = button.dataset.image;
+    image.alt = button.dataset.alt;
+    document.querySelectorAll(".a9-thumbnail").forEach((item) => item.setAttribute("aria-pressed", String(item === button)));
   });
 });
 
