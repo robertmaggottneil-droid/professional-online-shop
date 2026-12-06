@@ -303,6 +303,8 @@ h2 { font-size: clamp(32px, 3.5vw, 44px); }
 .product-badge { top: 10px; left: 10px; padding: 7px 9px; background: var(--brand-green); color: var(--ink); font-size: 9px; font-weight: 700; }
 .quick-add { right: 10px; bottom: 10px; left: 10px; min-height: 40px; background: var(--brand-green); color: var(--ink); font-size: 11px; font-weight: 600; }
 .product-card:hover .quick-add, .quick-add:focus { background: #222827; }
+.quick-add[href^="#product-"] { background: #e53935; color: #fff; }
+.product-card:hover .quick-add[href^="#product-"], .quick-add[href^="#product-"]:focus { background: #c62828; color: #fff; }
 .product-info { padding: 15px 13px 17px; }
 .product-meta { align-items: start; }
 .product-name { font-size: 13px; font-weight: 600; }
