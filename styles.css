@@ -272,6 +272,26 @@ h2 { font-size: clamp(32px, 3.5vw, 44px); }
 .product-card:hover { box-shadow: 0 10px 28px rgba(16,27,43,.1); transform: translateY(-2px); }
 .product-image-wrap { aspect-ratio: 1 / .88; background: #f3f6fa; }
 .product-image { object-fit: cover; }
+.product-image.f06-image { object-fit: contain; background: #fff; }
+.product-image-wrap > a:not(.quick-add) { display: block; width: 100%; height: 100%; }
+.product-image-wrap > a.quick-add { display: flex; align-items: center; justify-content: center; }
+.product-detail[hidden], main > section[hidden] { display: none; }
+.product-detail { max-width: 1300px; margin: auto; }
+.product-back { display: inline-block; margin-bottom: 28px; color: #1264d8; font-weight: 600; }
+.product-detail-layout { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 48px; align-items: start; }
+.product-detail-image { width: 100%; aspect-ratio: 1 / .8; object-fit: contain; background: #fff; }
+.product-thumbnails { display: flex; gap: 10px; margin-top: 12px; }
+.f06-thumbnail { width: 80px; height: 70px; padding: 2px; border: 1px solid var(--line); background: white; cursor: pointer; }
+.f06-thumbnail[aria-pressed="true"] { border: 2px solid #1264d8; }
+.f06-thumbnail img { width: 100%; height: 100%; object-fit: contain; }
+.product-detail-copy h1 { font-size: clamp(30px, 3vw, 42px); line-height: 1.15; }
+.product-detail-copy p, .product-description p { line-height: 1.7; }
+.product-detail-price { color: #1264d8; font-size: 24px; font-weight: 700; }
+.product-description { max-width: 900px; margin-top: 55px; }
+.product-description h2 { margin: 28px 0 16px; font-size: 28px; }
+@media (max-width: 640px) {
+  .product-detail-layout { grid-template-columns: 1fr; gap: 28px; }
+}
 .product-badge { top: 10px; left: 10px; padding: 7px 9px; background: #1264d8; color: #fff; font-size: 9px; font-weight: 700; }
 .quick-add { right: 10px; bottom: 10px; left: 10px; min-height: 40px; background: #1264d8; color: #fff; font-size: 11px; font-weight: 600; }
 .product-card:hover .quick-add, .quick-add:focus { background: #0c1930; }

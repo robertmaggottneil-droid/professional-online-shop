@@ -1,5 +1,5 @@
 const products = [
-  { id: "laptop", name: "AeroBook 14 Laptop", subtitle: "14″ display · 16GB memory · 512GB SSD", price: 999, category: "Computers", badge: "Bestseller", image: "assets/laptop.svg" },
+  { id: "f06", name: "F06 Smart Glasses Open Ear Bluetooth Sunglasses for Men Women", subtitle: "Bluetooth 5.3 · Touch control · UV filtered lenses", price: 249, currency: "ZAR", category: "Accessories", badge: "", image: "assets/f06-glasses.jpg" },
   { id: "headphones", name: "Pulse Wireless Headphones", subtitle: "Active noise cancelling · 40-hour battery", price: 249, category: "Audio", badge: "Top rated", image: "assets/headphones.svg" },
   { id: "phone", name: "Nova X Smartphone", subtitle: "6.7″ OLED · 256GB · Pro camera", price: 899, category: "Phones", badge: "New", image: "assets/smartphone.svg" },
   { id: "watch", name: "Active S Smartwatch", subtitle: "Health tracking · GPS · Water resistant", price: 329, category: "Phones", badge: "", image: "assets/smartwatch.svg" },
@@ -25,7 +25,7 @@ let activeCategory = "All";
 let query = "";
 let toastTimer;
 
-const money = (amount) => `$${amount.toFixed(2)}`;
+const money = (amount, currency = "USD") => currency === "ZAR" ? `R${amount.toFixed(2)}` : `$${amount.toFixed(2)}`;
 
 function visibleProducts() {
   const sort = document.querySelector("#sort-products").value;
@@ -34,8 +34,12 @@ function visibleProducts() {
     const haystack = `${product.name} ${product.subtitle} ${product.category}`.toLowerCase();
     return matchesCategory && haystack.includes(query);
   });
-  if (sort === "price-low") result = [...result].sort((a, b) => a.price - b.price);
-  if (sort === "price-high") result = [...result].sort((a, b) => b.price - a.price);
+  if (sort === "price-low" || sort === "price-high") {
+    result = [...result].sort((a, b) =>
+      (a.currency || "USD").localeCompare(b.currency || "USD") ||
+      (sort === "price-low" ? a.price - b.price : b.price - a.price)
+    );
+  }
   return result;
 }
 
@@ -44,12 +48,12 @@ function renderProducts() {
   grid.innerHTML = result.map((product) => `
     <article class="product-card">
       <div class="product-image-wrap">
-        <img class="product-image" src="${product.image}" alt="${product.name}" loading="lazy" />
+        ${product.id === "f06" ? `<a href="#product-f06" aria-label="View ${product.name}"><img class="product-image f06-image" src="${product.image}" alt="${product.name}" loading="lazy" /></a>` : `<img class="product-image" src="${product.image}" alt="${product.name}" loading="lazy" />`}
         ${product.badge ? `<span class="product-badge">${product.badge}</span>` : ""}
-        <button class="quick-add" data-add="${product.id}" aria-label="Add ${product.name} to cart">Add to cart&nbsp;&nbsp; +</button>
+        ${product.id === "f06" ? `<a class="quick-add" href="#product-f06" aria-label="View ${product.name} details">View details&nbsp;&nbsp; →</a>` : `<button class="quick-add" data-add="${product.id}" aria-label="Add ${product.name} to cart">Add to cart&nbsp;&nbsp; +</button>`}
       </div>
       <div class="product-info">
-        <div class="product-meta"><h3 class="product-name">${product.name}</h3><span class="product-price">${money(product.price)}</span></div>
+        <div class="product-meta"><h3 class="product-name">${product.id === "f06" ? `<a href="#product-f06">${product.name}</a>` : product.name}</h3><span class="product-price">${money(product.price, product.currency)}</span></div>
         <p class="product-subtitle">${product.subtitle}</p>
       </div>
     </article>`).join("");
@@ -195,18 +199,23 @@ function renderCart() {
     <article class="cart-item">
       <img src="${product.image}" alt="" />
       <div class="cart-item-info">
-        <strong>${product.name}</strong><span>${money(product.price)}</span>
+        <strong>${product.name}</strong><span>${money(product.price, product.currency)}</span>
         <div class="quantity-control" aria-label="${product.name} quantity">
           <button data-quantity="${product.id}" data-change="-1" aria-label="Remove one ${product.name}">−</button>
           <span>${count}</span>
           <button data-quantity="${product.id}" data-change="1" aria-label="Add one ${product.name}">+</button>
         </div>
       </div>
-      <span class="cart-item-price">${money(product.price * count)}</span>
+      <span class="cart-item-price">${money(product.price * count, product.currency)}</span>
     </article>`).join("");
   document.querySelector(".cart-empty").hidden = items.length > 0;
   document.querySelector(".cart-summary").hidden = items.length === 0;
-  document.querySelector(".cart-subtotal").textContent = money(items.reduce((sum, item) => sum + item.product.price * item.quantity, 0));
+  const totals = new Map();
+  items.forEach(({ product, quantity: count }) => {
+    const currency = product.currency || "USD";
+    totals.set(currency, (totals.get(currency) || 0) + product.price * count);
+  });
+  document.querySelector(".cart-subtotal").textContent = [...totals].map(([currency, total]) => `${currency}: ${money(total, currency)}`).join(" · ");
 }
 
 function showToast(message) {
@@ -315,6 +324,10 @@ document.addEventListener("keydown", (event) => {
 });
 
 document.querySelector(".search-toggle").addEventListener("click", () => {
+  if (location.hash === "#product-f06") {
+    location.hash = "#shop";
+    renderPage();
+  }
   searchPanel.hidden = false;
   searchInput.focus();
   searchPanel.scrollIntoView({ behavior: "smooth", block: "center" });
@@ -349,5 +362,28 @@ document.querySelector(".newsletter-form").addEventListener("submit", (event) =>
   event.currentTarget.reset();
 });
 
+const productDetail = document.querySelector("#product-f06");
+const storefrontSections = [...document.querySelectorAll("main > section:not(#product-f06)")];
+function renderPage() {
+  const showingProduct = location.hash === "#product-f06";
+  productDetail.hidden = !showingProduct;
+  storefrontSections.forEach((section) => { section.hidden = showingProduct; });
+  if (showingProduct) window.scrollTo(0, 0);
+}
+window.addEventListener("hashchange", renderPage);
+document.querySelector("#f06-add").addEventListener("click", () => {
+  addToCart("f06");
+  openCart();
+});
+document.querySelectorAll(".f06-thumbnail").forEach((button) => {
+  button.addEventListener("click", () => {
+    const image = document.querySelector("#f06-main-image");
+    image.src = button.dataset.image;
+    image.alt = button.dataset.alt;
+    document.querySelectorAll(".f06-thumbnail").forEach((item) => item.setAttribute("aria-pressed", String(item === button)));
+  });
+});
+
 renderProducts();
 renderCart();
+renderPage();

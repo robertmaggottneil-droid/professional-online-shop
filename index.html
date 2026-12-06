@@ -40,6 +40,37 @@
     </header>
 
     <main>
+      <section class="product-detail section-wrap" id="product-f06" hidden aria-labelledby="f06-title">
+        <a class="product-back" href="#shop">← Back to shop</a>
+        <div class="product-detail-layout">
+          <div class="product-gallery">
+            <img id="f06-main-image" class="product-detail-image" src="assets/f06-glasses.jpg" alt="Black F06 Bluetooth sunglasses" />
+            <div class="product-thumbnails" aria-label="Product photos">
+              <button class="f06-thumbnail" type="button" data-image="assets/f06-glasses.jpg" data-alt="Black F06 Bluetooth sunglasses" aria-label="Show sunglasses" aria-pressed="true"><img src="assets/f06-glasses.jpg" alt="" /></button>
+              <button class="f06-thumbnail" type="button" data-image="assets/f06-worn.jpg" data-alt="Two people wearing F06 sunglasses" aria-label="Show sunglasses being worn" aria-pressed="false"><img src="assets/f06-worn.jpg" alt="" /></button>
+              <button class="f06-thumbnail" type="button" data-image="assets/f06-features.webp" data-alt="F06 sunglasses and their Bluetooth features" aria-label="Show sunglasses features" aria-pressed="false"><img src="assets/f06-features.webp" alt="" /></button>
+            </div>
+          </div>
+          <div class="product-detail-copy">
+            <p class="eyebrow">Bluetooth audio</p>
+            <h1 id="f06-title">F06 Smart Glasses Open Ear Bluetooth Sunglasses for Men Women</h1>
+            <p class="product-detail-price">R249.00</p>
+            <p>5.3 Bluetooth Smart Sunglasses Touch Control Music Calling with UV Filtered Lenses<br />Storage Case for Outdoor Running Cycling</p>
+            <button class="button button-dark" id="f06-add" type="button">Add to cart <span aria-hidden="true">+</span></button>
+          </div>
+        </div>
+        <div class="product-description">
+          <h2>Description</h2>
+          <p>F06 Smart Glasses Open Ear Bluetooth Sunglasses for Men Women<br />5.3 Bluetooth Smart Sunglasses Touch Control Music Calling with UV Filtered Lenses<br />Storage Case for Outdoor Running Cycling</p>
+          <p><strong>OPEN EAR LISTENING DESIGN:</strong> Our smart glasses use an open ear design and have high quality sound, allowing you to hear the audio being transmitted by your device while still hearing ambient sounds for your safety.</p>
+          <p><strong>TWS 5.3 BLUETOOTH TECHNOLOGY:</strong> Our devices are equipped with TWS 5.3 technology, which provides a fast and reliable connection that promotes high-fidelity sound transmission. Whether you're taking a call, following GPS navigation, or listening to your favourite music, it delivers great audio.</p>
+          <p><strong>TOUCH CONTROLS FOR EASY OPERATION:</strong> Our Bluetooth sunglasses with touch-sensitive controls make it easy to manage your audio experience without having to operate a mobile phone, tablet or other device. Simply press and hold the touch button area for 3 seconds to switch on and link to Bluetooth called 'TWS-F', and press and hold for 5 seconds to switch off. Follow the instructions in the user manual for touch controls to connect and hang up calls, play and pause music, and more.</p>
+          <p><strong>INTERCHANGEABLE LENSES &amp; COMFORTABLE TO WEAR:</strong> Our smart glasses are equipped with brown and black lenses, which can effectively filter the light and protect your eyes from eye fatigue, especially during outdoor activities. The Bluetooth sunglasses are designed for comfortable and stable wear, suitable for all face shapes and stay firmly in place even during strenuous exercise.</p>
+          <p><strong>WATERPROOF DESIGN &amp; EASY MAINTENANCE:</strong> Our device is designed with a waterproof design to withstand rain, suitable for use in a variety of environments. It also includes a handy storage case and lens cloth to ensure easy maintenance and portability. Stay connected and entertained no matter the weather.</p>
+          <h2>What's in the box</h2>
+          <p>1x F06 Smart Glasses Open Ear Bluetooth Sunglasses for Men Women</p>
+        </div>
+      </section>
       <section class="hero" aria-labelledby="hero-title">
         <div class="hero-copy">
           <p class="eyebrow">Meet your next upgrade</p>
@@ -82,7 +113,7 @@
               <button class="filter-chip" data-category="Audio">Audio</button>
               <button class="filter-chip" data-category="Accessories">Accessories</button>
             </div>
-            <label class="sort-label" for="sort-products">Sort by <select id="sort-products"><option value="featured">Featured</option><option value="price-low">Price: low to high</option><option value="price-high">Price: high to low</option></select></label>
+            <label class="sort-label" for="sort-products">Sort by <select id="sort-products"><option value="featured">Featured</option><option value="price-low">Price: low to high (per currency)</option><option value="price-high">Price: high to low (per currency)</option></select></label>
           </aside>
           <div>
             <div class="product-grid" id="product-grid" aria-live="polite"></div>
@@ -139,7 +170,7 @@
           </div>
           <label><input type="radio" name="deliveryMethod" value="home" /> Courier to my address</label>
         </fieldset>
-        <div class="subtotal-row"><span>Subtotal</span><strong class="cart-subtotal">$0.00</strong></div><div class="subtotal-row shipping-row" hidden><span>PUDO delivery (ZAR)</span><strong id="shipping-price"></strong></div><p>Product prices are sample USD prices; PUDO rates, when available, are in ZAR.</p><button class="button button-dark checkout-button">Continue to checkout <span aria-hidden="true">→</span></button><button class="continue-link continue-shopping">Continue shopping</button></div>
+        <div class="subtotal-row"><span>Subtotal</span><strong class="cart-subtotal"></strong></div><div class="subtotal-row shipping-row" hidden><span>PUDO delivery (ZAR)</span><strong id="shipping-price"></strong></div><p>Demo products are priced in USD; the F06 and PUDO rates are in ZAR. Amounts in different currencies are shown separately.</p><button class="button button-dark checkout-button">Continue to checkout <span aria-hidden="true">→</span></button><button class="continue-link continue-shopping">Continue shopping</button></div>
     </aside>
     <div class="toast" role="status" aria-live="polite"></div>
   </body>
