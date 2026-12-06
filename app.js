@@ -28,14 +28,33 @@ let toastTimer;
 
 const money = (amount, currency = "USD") => currency === "ZAR" ? `R${amount.toFixed(2)}` : `$${amount.toFixed(2)}`;
 
-const heroGlobe = document.querySelector(".hero-globe");
-const heroImages = [...heroGlobe.querySelectorAll(".hero-image")];
-heroImages.forEach((image) => heroGlobe.append(image.cloneNode(true)));
-[...heroGlobe.children].forEach((image, index) => {
-  const latitude = [48, 0, -48][Math.floor(index / 8)];
-  const longitude = (index % 8) * 45;
-  image.style.transform = `rotateY(${longitude}deg) rotateX(${latitude}deg) translateZ(var(--globe-radius))`;
-});
+const heroShowcase = document.querySelector(".hero-showcase");
+const heroImages = [...heroShowcase.querySelectorAll(".hero-image")];
+const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+let heroIndex = 0;
+let heroTimer;
+
+function renderHeroShowcase() {
+  heroImages.forEach((image, index) => {
+    image.classList.toggle("is-current", index === heroIndex);
+    image.classList.toggle("is-previous", index === (heroIndex - 1 + heroImages.length) % heroImages.length);
+    image.classList.toggle("is-next", index === (heroIndex + 1) % heroImages.length);
+  });
+}
+
+function updateHeroMotion() {
+  clearInterval(heroTimer);
+  if (!reducedMotion.matches) {
+    heroTimer = setInterval(() => {
+      if (!heroShowcase.getClientRects().length) return;
+      heroIndex = (heroIndex + 1) % heroImages.length;
+      renderHeroShowcase();
+    }, 4000);
+  }
+}
+renderHeroShowcase();
+reducedMotion.addEventListener("change", updateHeroMotion);
+updateHeroMotion();
 
 function visibleProducts() {
   const sort = document.querySelector("#sort-products").value;
