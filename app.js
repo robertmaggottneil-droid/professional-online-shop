@@ -28,45 +28,14 @@ let toastTimer;
 
 const money = (amount, currency = "USD") => currency === "ZAR" ? `R${amount.toFixed(2)}` : `$${amount.toFixed(2)}`;
 
-const heroSlides = document.querySelector(".hero-slides");
-const heroImages = [...heroSlides.querySelectorAll(".hero-image")];
-const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
-let heroIndex = 0;
-let heroTimer;
-
-const firstHeroClone = heroImages[0].cloneNode(true);
-firstHeroClone.setAttribute("aria-hidden", "true");
-heroSlides.append(firstHeroClone);
-
-function resetHero() {
-  heroSlides.style.transition = "none";
-  heroIndex = 0;
-  heroSlides.style.transform = "translateX(0)";
-  heroImages.forEach((image, index) => image.setAttribute("aria-hidden", String(index !== 0)));
-  heroSlides.offsetWidth;
-  heroSlides.style.transition = "";
-}
-
-heroSlides.addEventListener("transitionend", (event) => {
-  if (event.propertyName === "transform" && heroIndex === heroImages.length) resetHero();
+const heroGlobe = document.querySelector(".hero-globe");
+const heroImages = [...heroGlobe.querySelectorAll(".hero-image")];
+heroImages.forEach((image) => heroGlobe.append(image.cloneNode(true)));
+[...heroGlobe.children].forEach((image, index) => {
+  const latitude = [48, 0, -48][Math.floor(index / 8)];
+  const longitude = (index % 8) * 45;
+  image.style.transform = `rotateY(${longitude}deg) rotateX(${latitude}deg) translateZ(var(--globe-radius))`;
 });
-
-function updateHeroMotion() {
-  clearInterval(heroTimer);
-  if (reducedMotion.matches) {
-    resetHero();
-    return;
-  }
-  heroTimer = setInterval(() => {
-    if (!heroSlides.getClientRects().length) return;
-    if (heroIndex >= heroImages.length) resetHero();
-    heroIndex += 1;
-    heroSlides.style.transform = `translateX(-${heroIndex * 100}%)`;
-    heroImages.forEach((image, index) => image.setAttribute("aria-hidden", String(index !== heroIndex % heroImages.length)));
-  }, 4000);
-}
-reducedMotion.addEventListener("change", updateHeroMotion);
-updateHeroMotion();
 
 function visibleProducts() {
   const sort = document.querySelector("#sort-products").value;
