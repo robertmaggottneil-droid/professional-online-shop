@@ -2,6 +2,7 @@ const products = [
   { id: "f06", name: "F06 Smart Glasses Open Ear Bluetooth Sunglasses for Men Women", subtitle: "Bluetooth 5.3 · Touch control · UV filtered lenses", price: 249, currency: "ZAR", category: "Accessories", badge: "", image: "assets/f06-glasses.jpg" },
   { id: "a9", name: "Airpods A9 Pro Anc Touch Screen Display Earbuds - White", subtitle: "Active noise cancellation · Touch screen · 360° surround sound", price: 279, currency: "ZAR", category: "Audio", badge: "New", image: "assets/a9-earbuds.webp" },
   { id: "t900", name: "T900 Ultra Big Smart Watch", subtitle: "2.0-inch HD display · Fitness tracking · Bluetooth calling", price: 229, currency: "ZAR", category: "Phones", badge: "New", image: "assets/t900-watch-white.webp" },
+  { id: "selfie-stick", name: "Bluetooth Selfie Stick Tripod with Wireless Remote – Extendable 1m Phone Stand", subtitle: "3-in-1 selfie stick and tripod · Bluetooth remote · Adjustable fill light", price: 89, currency: "ZAR", category: "Accessories", badge: "New", image: "assets/selfie-stick-main.jpg" },
   { id: "phone", name: "Nova X Smartphone", subtitle: "6.7″ OLED · 256GB · Pro camera", price: 899, category: "Phones", badge: "New", image: "assets/smartphone.svg" },
   { id: "watch", name: "Active S Smartwatch", subtitle: "Health tracking · GPS · Water resistant", price: 329, category: "Phones", badge: "", image: "assets/smartwatch.svg" },
   { id: "speaker", name: "Studio Mini Speaker", subtitle: "Portable Bluetooth · Deep, clear sound", price: 129, category: "Audio", badge: "", image: "assets/speaker.svg" },
@@ -77,12 +78,12 @@ function renderProducts() {
   grid.innerHTML = result.map((product) => `
     <article class="product-card">
       <div class="product-image-wrap">
-        ${["f06", "a9", "t900"].includes(product.id) ? `<a href="#product-${product.id}" aria-label="View ${product.name}"><img class="product-image contain-image" src="${product.image}" alt="${product.name}" loading="lazy" /></a>` : `<img class="product-image" src="${product.image}" alt="${product.name}" loading="lazy" />`}
+        ${["f06", "a9", "t900", "selfie-stick"].includes(product.id) ? `<a href="#product-${product.id}" aria-label="View ${product.name}"><img class="product-image contain-image" src="${product.image}" alt="${product.name}" loading="lazy" /></a>` : `<img class="product-image" src="${product.image}" alt="${product.name}" loading="lazy" />`}
         ${product.badge ? `<span class="product-badge">${product.badge}</span>` : ""}
-        ${["f06", "a9", "t900"].includes(product.id) ? `<a class="quick-add" href="#product-${product.id}" aria-label="View ${product.name} details">View details&nbsp;&nbsp; →</a>` : `<button class="quick-add" data-add="${product.id}" aria-label="Add ${product.name} to cart">Add to cart&nbsp;&nbsp; +</button>`}
+        ${["f06", "a9", "t900", "selfie-stick"].includes(product.id) ? `<a class="quick-add" href="#product-${product.id}" aria-label="View ${product.name} details">View details&nbsp;&nbsp; →</a>` : `<button class="quick-add" data-add="${product.id}" aria-label="Add ${product.name} to cart">Add to cart&nbsp;&nbsp; +</button>`}
       </div>
       <div class="product-info">
-        <div class="product-meta"><h3 class="product-name">${["f06", "a9", "t900"].includes(product.id) ? `<a href="#product-${product.id}">${product.name}</a>` : product.name}</h3><span class="product-price">${money(product.price, product.currency)}</span></div>
+        <div class="product-meta"><h3 class="product-name">${["f06", "a9", "t900", "selfie-stick"].includes(product.id) ? `<a href="#product-${product.id}">${product.name}</a>` : product.name}</h3><span class="product-price">${money(product.price, product.currency)}</span></div>
         <p class="product-subtitle">${product.subtitle}</p>
       </div>
     </article>`).join("");
@@ -413,6 +414,10 @@ document.querySelector("#t900-add").addEventListener("click", () => {
   addToCart("t900");
   openCart();
 });
+document.querySelector("#selfie-stick-add").addEventListener("click", () => {
+  addToCart("selfie-stick");
+  openCart();
+});
 document.querySelectorAll(".f06-thumbnail").forEach((button) => {
   button.addEventListener("click", () => {
     const image = document.querySelector("#f06-main-image");
@@ -435,6 +440,14 @@ document.querySelectorAll(".t900-thumbnail").forEach((button) => {
     image.src = button.dataset.image;
     image.alt = button.dataset.alt;
     document.querySelectorAll(".t900-thumbnail").forEach((item) => item.setAttribute("aria-pressed", String(item === button)));
+  });
+});
+document.querySelectorAll(".selfie-stick-thumbnail").forEach((button) => {
+  button.addEventListener("click", () => {
+    const image = document.querySelector("#selfie-stick-main-image");
+    image.src = button.dataset.image;
+    image.alt = button.dataset.alt;
+    document.querySelectorAll(".selfie-stick-thumbnail").forEach((item) => item.setAttribute("aria-pressed", String(item === button)));
   });
 });
 
