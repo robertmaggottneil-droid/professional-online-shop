@@ -1,7 +1,7 @@
 const products = [
   { id: "f06", name: "F06 Smart Glasses Open Ear Bluetooth Sunglasses for Men Women", subtitle: "Bluetooth 5.3 · Touch control · UV filtered lenses", price: 249, currency: "ZAR", category: "Accessories", badge: "", image: "assets/f06-glasses.jpg" },
   { id: "a9", name: "Airpods A9 Pro Anc Touch Screen Display Earbuds - White", subtitle: "Active noise cancellation · Touch screen · 360° surround sound", price: 279, currency: "ZAR", category: "Audio", badge: "New", image: "assets/a9-earbuds.webp" },
-  { id: "t900", name: "T900 Ultra Big Smart Watch", subtitle: "2.0-inch HD display · Fitness tracking · Bluetooth calling", price: 229, currency: "ZAR", category: "Phones", badge: "New", image: "assets/t900-watch.avif" },
+  { id: "t900", name: "T900 Ultra Big Smart Watch", subtitle: "2.0-inch HD display · Fitness tracking · Bluetooth calling", price: 229, currency: "ZAR", category: "Phones", badge: "New", image: "assets/t900-watch-white.webp" },
   { id: "phone", name: "Nova X Smartphone", subtitle: "6.7″ OLED · 256GB · Pro camera", price: 899, category: "Phones", badge: "New", image: "assets/smartphone.svg" },
   { id: "watch", name: "Active S Smartwatch", subtitle: "Health tracking · GPS · Water resistant", price: 329, category: "Phones", badge: "", image: "assets/smartwatch.svg" },
   { id: "speaker", name: "Studio Mini Speaker", subtitle: "Portable Bluetooth · Deep, clear sound", price: 129, category: "Audio", badge: "", image: "assets/speaker.svg" },
