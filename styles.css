@@ -246,6 +246,7 @@ h1 em, h2 em { color: #1264d8; font-style: normal; font-weight: 700; }
 .button-outline:hover { background: #1264d8; }
 .hero-image-wrap { height: 430px; overflow: hidden; background: #dce8f6; }
 .hero-image { object-position: center; }
+.hero-image.hero-watch-image { object-fit: contain; background: #fff; }
 .hero-caption { bottom: 12px; right: 12px; left: 12px; padding: 12px 14px; background: rgba(12,25,48,.84); color: #fff; font-size: 9px; }
 .hero-stamp { right: 18px; bottom: auto; top: 18px; width: 82px; height: 82px; background: #1264d8; color: white; font-family: var(--sans); font-size: 12px; font-weight: 700; transform: none; }
 .hero-note { font-size: 11px; }
