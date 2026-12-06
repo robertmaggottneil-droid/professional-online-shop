@@ -245,7 +245,11 @@ h1 em, h2 em { color: #087c4b; font-style: normal; font-weight: 700; }
 .button-outline { border-color: #087c4b; color: #087c4b; }
 .button-outline:hover { background: #087c4b; }
 .hero-image-wrap { height: 430px; overflow: hidden; background: #e8f5ed; }
-.hero-image { object-position: center; }
+.hero-slides { display: flex; width: 100%; height: 100%; transition: transform .6s ease-in-out; }
+.hero-slides .hero-image { width: 100%; height: 100%; flex: 0 0 100%; object-fit: contain; object-position: center; background: #fff; }
+@media (prefers-reduced-motion: reduce) {
+  .hero-slides { transition: none; }
+}
 .hero-caption { bottom: 12px; right: 12px; left: 12px; padding: 12px 14px; background: rgba(34,40,39,.88); color: #fff; font-size: 9px; }
 .hero-stamp { right: 18px; bottom: auto; top: 18px; width: 82px; height: 82px; background: #087c4b; color: white; font-family: var(--sans); font-size: 12px; font-weight: 700; transform: none; }
 .hero-note { font-size: 11px; }
