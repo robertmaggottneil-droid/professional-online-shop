@@ -21,8 +21,8 @@ img { display: block; width: 100%; }
 .site-header { height: 78px; padding: 0 7.2%; display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid rgba(41,42,36,.08); }
 .wordmark { font-family: var(--serif); font-size: 27px; letter-spacing: -.08em; white-space: nowrap; }
 .wordmark span { padding: 0 2px; color: var(--olive); font-style: italic; }
-.main-nav { display: flex; gap: 38px; margin-left: 35px; }
-.main-nav a, .footer-links a { font-size: 12px; transition: color .2s; }
+.main-nav { min-width: 0; flex: 1; display: flex; justify-content: center; gap: clamp(8px, 1.15vw, 16px); margin-left: clamp(12px, 2vw, 28px); }
+.main-nav a, .footer-links a { font-size: 10px; white-space: nowrap; transition: color .2s; }
 .main-nav a:hover, .footer-links a:hover { color: var(--olive); }
 .header-actions { display: flex; align-items: center; gap: 20px; }
 .icon-button { position: relative; display: grid; place-items: center; padding: 4px; background: transparent; border: 0; cursor: pointer; }
@@ -321,8 +321,11 @@ h2 { font-size: clamp(32px, 3.5vw, 44px); }
 .shipping-row[hidden] { display: none; }
 
 @media (max-width: 900px) {
-  .site-header { padding-inline: 5%; }
-  .main-nav { gap: 17px; margin-left: 12px; }
+  .site-header { position: relative; z-index: 4; padding-inline: 5%; }
+  .menu-toggle { display: grid; }
+  .main-nav { position: absolute; top: 100%; right: 0; left: 0; z-index: 4; margin: 0; padding: 18px 5% 22px; display: none; flex-direction: column; align-items: flex-start; gap: 15px; background: #1264d8; border-bottom: 1px solid rgba(255,255,255,.2); }
+  .main-nav.is-open { display: flex; }
+  .main-nav a { font-size: 13px; }
   .hero { padding-inline: 5%; }
   .hero-image-wrap { height: 390px; }
   .section-wrap { padding-inline: 5%; }
