@@ -6,6 +6,7 @@ const products = [
   { id: "g96", name: "G96 4k Smart Tv Stick Android 14 Atv Os Top Set Box Allwinner H313 2gb16gb 2.4g/5g Wifi Bluetooth", subtitle: "Android 14 · Allwinner H313 · 4K · 2GB RAM + 16GB storage", price: 649, currency: "ZAR", category: "TV sticks", badge: "New", image: "assets/g96-tv-stick-main.jpg" },
   { id: "gts1767", name: "Charging Solar Panel & Greatnice Wireless Speaker Gts-1767 Mp3 With Charging Solar Panel & Flash Light", subtitle: "Portable wireless audio · Solar charging · Flashlight · USB and TF playback", price: 199, currency: "ZAR", category: "Audio", badge: "New", image: "assets/gts-1767-speaker.webp" },
   { id: "d21", name: "D21 Smartwatch with Earbuds & 2 Straps", subtitle: "Smartwatch and earbuds bundle · Bluetooth 5.3 · IPS screen", price: 379, currency: "ZAR", category: "Phones", badge: "New", image: "assets/d21-watch-set-promo.png" },
+  { id: "m88", name: "M88 Plus In-ear Bluetooth Handsfree Earphones with Charging Case Black", subtitle: "Bluetooth 5.2 · LED charging case · Waterproof earbuds", price: 149, currency: "ZAR", category: "Audio", badge: "New", image: "assets/m88-earbuds-main.jpg" },
   { id: "phone", name: "Nova X Smartphone", subtitle: "6.7″ OLED · 256GB · Pro camera", price: 899, category: "Phones", badge: "New", image: "assets/smartphone.svg" },
   { id: "watch", name: "Active S Smartwatch", subtitle: "Health tracking · GPS · Water resistant", price: 329, category: "Phones", badge: "", image: "assets/smartwatch.svg" },
   { id: "speaker", name: "Studio Mini Speaker", subtitle: "Portable Bluetooth · Deep, clear sound", price: 129, category: "Audio", badge: "", image: "assets/speaker.svg" },
@@ -81,12 +82,12 @@ function renderProducts() {
   grid.innerHTML = result.map((product) => `
     <article class="product-card">
       <div class="product-image-wrap">
-        ${["f06", "a9", "t900", "selfie-stick", "g96", "gts1767", "d21"].includes(product.id) ? `<a href="#product-${product.id}" aria-label="View ${product.name}"><img class="product-image contain-image" src="${product.image}" alt="${product.name}" loading="lazy" /></a>` : `<img class="product-image" src="${product.image}" alt="${product.name}" loading="lazy" />`}
+        ${["f06", "a9", "t900", "selfie-stick", "g96", "gts1767", "d21", "m88"].includes(product.id) ? `<a href="#product-${product.id}" aria-label="View ${product.name}"><img class="product-image contain-image" src="${product.image}" alt="${product.name}" loading="lazy" /></a>` : `<img class="product-image" src="${product.image}" alt="${product.name}" loading="lazy" />`}
         ${product.badge ? `<span class="product-badge">${product.badge}</span>` : ""}
-        ${["f06", "a9", "t900", "selfie-stick", "g96", "gts1767", "d21"].includes(product.id) ? `<a class="quick-add" href="#product-${product.id}" aria-label="View ${product.name} details">View details&nbsp;&nbsp; →</a>` : `<button class="quick-add" data-add="${product.id}" aria-label="Add ${product.name} to cart">Add to cart&nbsp;&nbsp; +</button>`}
+        ${["f06", "a9", "t900", "selfie-stick", "g96", "gts1767", "d21", "m88"].includes(product.id) ? `<a class="quick-add" href="#product-${product.id}" aria-label="View ${product.name} details">View details&nbsp;&nbsp; →</a>` : `<button class="quick-add" data-add="${product.id}" aria-label="Add ${product.name} to cart">Add to cart&nbsp;&nbsp; +</button>`}
       </div>
       <div class="product-info">
-        <div class="product-meta"><h3 class="product-name">${["f06", "a9", "t900", "selfie-stick", "g96", "gts1767", "d21"].includes(product.id) ? `<a href="#product-${product.id}">${product.name}</a>` : product.name}</h3><span class="product-price">${money(product.price, product.currency)}</span></div>
+        <div class="product-meta"><h3 class="product-name">${["f06", "a9", "t900", "selfie-stick", "g96", "gts1767", "d21", "m88"].includes(product.id) ? `<a href="#product-${product.id}">${product.name}</a>` : product.name}</h3><span class="product-price">${money(product.price, product.currency)}</span></div>
         <p class="product-subtitle">${product.subtitle}</p>
       </div>
     </article>`).join("");
@@ -433,6 +434,10 @@ document.querySelector("#d21-add").addEventListener("click", () => {
   addToCart("d21");
   openCart();
 });
+document.querySelector("#m88-add").addEventListener("click", () => {
+  addToCart("m88");
+  openCart();
+});
 document.querySelectorAll(".f06-thumbnail").forEach((button) => {
   button.addEventListener("click", () => {
     const image = document.querySelector("#f06-main-image");
@@ -487,6 +492,14 @@ document.querySelectorAll(".d21-thumbnail").forEach((button) => {
     image.src = button.dataset.image;
     image.alt = button.dataset.alt;
     document.querySelectorAll(".d21-thumbnail").forEach((item) => item.setAttribute("aria-pressed", String(item === button)));
+  });
+});
+document.querySelectorAll(".m88-thumbnail").forEach((button) => {
+  button.addEventListener("click", () => {
+    const image = document.querySelector("#m88-main-image");
+    image.src = button.dataset.image;
+    image.alt = button.dataset.alt;
+    document.querySelectorAll(".m88-thumbnail").forEach((item) => item.setAttribute("aria-pressed", String(item === button)));
   });
 });
 
