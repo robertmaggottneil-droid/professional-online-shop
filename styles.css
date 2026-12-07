@@ -247,11 +247,11 @@ h1 em, h2 em { color: var(--brand-green-dark); font-style: normal; font-weight: 
 .hero-image-wrap { height: 500px; overflow: hidden; }
 .hero-image-wrap .hero-caption { display: none !important; }
 .hero-showcase { position: absolute; inset: 0; }
-.hero-showcase .hero-image { position: absolute; top: 50%; left: 50%; width: 100%; height: 100%; object-fit: contain; opacity: 0; transform: translate(-50%, -50%) scale(1.02); transition: transform 1s ease, opacity 1s ease; }
-.hero-showcase .hero-image.is-leaving { z-index: 1; opacity: 0; transform: translate(-50%, -50%) scale(.99); }
-.hero-showcase .hero-image.is-current { z-index: 2; opacity: 1; transform: translate(-50%, -50%) scale(1); }
+.hero-showcase .hero-image { position: absolute; top: 0; left: 0; width: 100%; height: 100%; object-fit: contain; transform: translateX(100%); }
+.hero-showcase .hero-image.is-leaving { z-index: 1; transform: translateX(-100%); transition: transform .8s ease-in-out; }
+.hero-showcase .hero-image.is-current { z-index: 2; transform: translateX(0); transition: transform .8s ease-in-out; }
 @media (prefers-reduced-motion: reduce) {
-  .hero-showcase .hero-image { transition: none; }
+  .hero-showcase .hero-image.is-current, .hero-showcase .hero-image.is-leaving { transition: none; }
 }
 .hero-stamp { right: 18px; bottom: auto; top: 18px; z-index: 3; width: 82px; height: 82px; background: var(--brand-green); color: var(--ink); font-family: var(--sans); font-size: 12px; font-weight: 700; transform: none; }
 .hero-note { font-size: 11px; }

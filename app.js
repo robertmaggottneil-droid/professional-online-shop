@@ -47,17 +47,20 @@ function renderHeroShowcase() {
     currentImage.classList.remove("is-current");
     currentImage.classList.add("is-leaving");
   }
-  heroImages.forEach((image, index) => {
-    if (index === heroIndex) image.classList.add("is-current");
-  });
+  nextImage.classList.add("is-current");
 }
 
 heroImages.forEach((image) => {
-  image.addEventListener("transitionend", () => image.classList.remove("is-leaving"));
+  image.addEventListener("transitionend", (event) => {
+    if (event.propertyName === "transform") image.classList.remove("is-leaving");
+  });
 });
 
 function updateHeroMotion() {
   clearInterval(heroTimer);
+  if (reducedMotion.matches) {
+    heroImages.forEach((image) => image.classList.remove("is-leaving"));
+  }
   if (!reducedMotion.matches) {
     heroTimer = setInterval(() => {
       if (!heroShowcase.getClientRects().length) return;
