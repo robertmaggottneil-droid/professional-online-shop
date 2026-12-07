@@ -37,22 +37,21 @@ const money = (amount, currency = "USD") => currency === "ZAR" ? `R${amount.toFi
 const heroShowcase = document.querySelector(".hero-showcase");
 const heroImages = [...heroShowcase.querySelectorAll(".hero-image")];
 const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+const heroGroupSize = 6;
 let heroIndex = 0;
 let heroTimer;
 
 function renderHeroShowcase() {
-  const currentImage = heroImages.find((image) => image.classList.contains("is-current"));
-  const nextImage = heroImages[heroIndex];
-  if (currentImage && currentImage !== nextImage) {
-    currentImage.classList.remove("is-current");
-    currentImage.classList.add("is-leaving");
-  }
-  nextImage.classList.add("is-current");
+  heroImages.forEach((image, index) => {
+    const isNext = Math.floor(index / heroGroupSize) === heroIndex;
+    image.classList.toggle("is-leaving", image.classList.contains("is-current") && !isNext);
+    image.classList.toggle("is-current", isNext);
+  });
 }
 
 heroImages.forEach((image) => {
   image.addEventListener("transitionend", (event) => {
-    if (event.propertyName === "transform") image.classList.remove("is-leaving");
+    if (event.propertyName === "opacity") image.classList.remove("is-leaving");
   });
 });
 
@@ -64,9 +63,9 @@ function updateHeroMotion() {
   if (!reducedMotion.matches) {
     heroTimer = setInterval(() => {
       if (!heroShowcase.getClientRects().length) return;
-      heroIndex = (heroIndex + 1) % heroImages.length;
+      heroIndex = (heroIndex + 1) % Math.ceil(heroImages.length / heroGroupSize);
       renderHeroShowcase();
-    }, 4000);
+    }, 5000);
   }
 }
 renderHeroShowcase();
