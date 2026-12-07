@@ -41,12 +41,20 @@ let heroIndex = 0;
 let heroTimer;
 
 function renderHeroShowcase() {
+  const currentImage = heroImages.find((image) => image.classList.contains("is-current"));
+  const nextImage = heroImages[heroIndex];
+  if (currentImage && currentImage !== nextImage) {
+    currentImage.classList.remove("is-current");
+    currentImage.classList.add("is-leaving");
+  }
   heroImages.forEach((image, index) => {
-    image.classList.toggle("is-current", index === heroIndex);
-    image.classList.toggle("is-previous", index === (heroIndex - 1 + heroImages.length) % heroImages.length);
-    image.classList.toggle("is-next", index === (heroIndex + 1) % heroImages.length);
+    if (index === heroIndex) image.classList.add("is-current");
   });
 }
+
+heroImages.forEach((image) => {
+  image.addEventListener("transitionend", () => image.classList.remove("is-leaving"));
+});
 
 function updateHeroMotion() {
   clearInterval(heroTimer);

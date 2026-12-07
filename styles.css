@@ -247,10 +247,9 @@ h1 em, h2 em { color: var(--brand-green-dark); font-style: normal; font-weight: 
 .hero-image-wrap { height: 500px; overflow: hidden; }
 .hero-image-wrap .hero-caption { display: none !important; }
 .hero-showcase { position: absolute; inset: 0; }
-.hero-showcase .hero-image { position: absolute; top: 45%; left: 50%; width: 64%; height: 78%; object-fit: contain; opacity: 0; transform: translate(-50%, -50%) scale(.8); transition: transform .8s ease, opacity .8s ease; }
-.hero-showcase .hero-image.is-previous { z-index: 1; opacity: .7; transform: translate(-94%, -50%) rotate(-9deg) scale(.8); }
-.hero-showcase .hero-image.is-next { z-index: 1; opacity: .7; transform: translate(-6%, -50%) rotate(9deg) scale(.8); }
-.hero-showcase .hero-image.is-current { z-index: 2; opacity: 1; transform: translate(-50%, -50%); }
+.hero-showcase .hero-image { position: absolute; top: 50%; left: 50%; width: 100%; height: 100%; object-fit: contain; opacity: 0; transform: translate(-50%, -50%) scale(1.02); transition: transform 1s ease, opacity 1s ease; }
+.hero-showcase .hero-image.is-leaving { z-index: 1; opacity: 0; transform: translate(-50%, -50%) scale(.99); }
+.hero-showcase .hero-image.is-current { z-index: 2; opacity: 1; transform: translate(-50%, -50%) scale(1); }
 @media (prefers-reduced-motion: reduce) {
   .hero-showcase .hero-image { transition: none; }
 }
