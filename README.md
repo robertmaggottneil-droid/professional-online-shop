@@ -21,8 +21,8 @@ GitHub Pages serves static files and cannot run `api/pudo.php`. The PUDO locker 
 3. Serve the site through the PHP host over HTTPS. Opening `index.html` directly from your computer will not run the PUDO connector.
 4. At checkout, search a town or suburb, select a locker, then choose a parcel size and the live price returned by PUDO.
 
-The locker search loads PUDO's locker list. Rates need the server API key and the shop pickup address. The connector keeps the API key out of browser code. Confirm the API endpoints, locker and rate response formats, and parcel sizing with PUDO before relying on live quotes. The F06, A9 earbuds and T900 watch are priced in ZAR; other demo products are priced in USD. Cart subtotals are shown separately per currency, and PUDO rates are shown separately in ZAR.
+The locker search loads PUDO's locker list. Rates need the server API key and the shop pickup address. The connector keeps the API key out of browser code. Confirm the API endpoints, locker and rate response formats, and parcel sizing with PUDO before relying on live quotes. Products and PUDO rates are priced in ZAR.
 
 ## Storefront demo limits
 
-Product data and product prices are sample content, and cart state lasts only for the current page visit. The checkout stores the selected PUDO locker and rate as a local draft, but does not create an order or take payment. Inventory, customer accounts, payment processing, and newsletter delivery are not connected. Connect a commerce and payment backend before taking real orders.
+Cart state lasts only for the current page visit. The checkout stores the selected PUDO locker and rate as a local draft, but does not create an order or take payment. Inventory, customer accounts, payment processing, and newsletter delivery are not connected. Connect a commerce and payment backend before taking real orders.

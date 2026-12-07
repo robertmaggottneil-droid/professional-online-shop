@@ -7,13 +7,7 @@ const products = [
   { id: "gts1767", name: "Charging Solar Panel & Greatnice Wireless Speaker Gts-1767 Mp3 With Charging Solar Panel & Flash Light", subtitle: "Portable wireless audio · Solar charging · Flashlight · USB and TF playback", price: 199, currency: "ZAR", category: "Audio", badge: "New", image: "assets/gts-1767-speaker.webp" },
   { id: "d21", name: "D21 Smartwatch with Earbuds & 2 Straps", subtitle: "Smartwatch and earbuds bundle · Bluetooth 5.3 · IPS screen", price: 379, currency: "ZAR", category: "Phones", badge: "New", image: "assets/d21-watch-set-promo.png" },
   { id: "m88", name: "M88 Plus In-ear Bluetooth Handsfree Earphones with Charging Case Black", subtitle: "Bluetooth 5.2 · LED charging case · Waterproof earbuds", price: 149, currency: "ZAR", category: "Audio", badge: "New", image: "assets/m88-earbuds-main.jpg" },
-  { id: "magnetic-cable", name: "Magnetic 3 in 1 Luminous Type-c Fast 2M Charging Cable Data Cord for Apple/Android Mobile Phone", subtitle: "2 metre magnetic cable · 3A fast charging · Type-C, Micro-USB and Apple connectors", price: 79, currency: "ZAR", category: "Accessories", badge: "New", image: "assets/magnetic-cable-main.png" },
-  { id: "phone", name: "Nova X Smartphone", subtitle: "6.7″ OLED · 256GB · Pro camera", price: 899, category: "Phones", badge: "New", image: "assets/smartphone.svg" },
-  { id: "watch", name: "Active S Smartwatch", subtitle: "Health tracking · GPS · Water resistant", price: 329, category: "Phones", badge: "", image: "assets/smartwatch.svg" },
-  { id: "speaker", name: "Studio Mini Speaker", subtitle: "Portable Bluetooth · Deep, clear sound", price: 129, category: "Audio", badge: "", image: "assets/speaker.svg" },
-  { id: "tablet", name: "Canvas Pro Tablet", subtitle: "11″ display · 128GB · All-day battery", price: 599, category: "Computers", badge: "Staff pick", image: "assets/tablet.svg" },
-  { id: "camera", name: "Snap Compact Camera", subtitle: "24MP sensor · 4K video · Wi-Fi", price: 749, category: "Accessories", badge: "", image: "assets/camera.svg" },
-  { id: "keyboard", name: "KeyType Wireless Keyboard", subtitle: "Low-profile keys · Multi-device pairing", price: 89, category: "Accessories", badge: "Great value", image: "assets/keyboard.svg" }
+  { id: "magnetic-cable", name: "Magnetic 3 in 1 Luminous Type-c Fast 2M Charging Cable Data Cord for Apple/Android Mobile Phone", subtitle: "2 metre magnetic cable · 3A fast charging · Type-C, Micro-USB and Apple connectors", price: 79, currency: "ZAR", category: "Accessories", badge: "New", image: "assets/magnetic-cable-main.png" }
 ];
 
 let deliveryMethod = "pudo";
